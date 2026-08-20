@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Glucose Factory | 12 - Cramer | Group 5</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ========================================= -->
+    <!-- BACKGROUND DECORATION -->
+    <!-- ========================================= -->
+
+    <div class="background-grid"></div>
+
+    <div class="red-glow glow-one"></div>
+    <div class="red-glow glow-two"></div>
+
+
+
+    <!-- ========================================= -->
+    <!-- HEADER -->
+    <!-- ========================================= -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <div class="brand-line">
+                12 - Cramer | Group 5
+            </div>
+
+            <h1>
+                GLUCOSE
+                <span>FACTORY</span>
+            </h1>
+
+            <p>
+                The liver's glucose production system
+            </p>
+
+        </div>
+
+
+        <div class="header-controls">
+
+            <div class="metabolic-control">
+
+                <div class="control-label">
+                    METABOLIC STATE
+                </div>
+
+                <div class="state-switch">
+
+                    <button
+                        id="fedButton"
+                        class="state-button"
+                    >
+                        FED
+                    </button>
+
+                    <div class="switch-track">
+
+                        <div
+                            id="switchKnob"
+                            class="switch-knob"
+                        ></div>
+
+                    </div>
+
+                    <button
+                        id="fastingButton"
+                        class="state-button active-state"
+                    >
+                        FASTING
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="runButton"
+                class="run-button"
+            >
+                ▶ RUN PRODUCTION
+            </button>
+
+
+            <button
+                id="resetButton"
+                class="reset-button"
+            >
+                RESET
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ========================================= -->
+    <!-- MAIN -->
+    <!-- ========================================= -->
+
+    <main>
+
+
+        <!-- ========================================= -->
+        <!-- STATUS BAR -->
+        <!-- ========================================= -->
+
+        <section class="status-bar">
+
+            <div class="status-item">
+
+                <span class="status-dot"></span>
+
+                <div>
+
+                    <small>SYSTEM</small>
+
+                    <strong id="systemStatus">
+                        READY
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="status-item">
+
+                <span class="status-icon">
+                    ⚡
+                </span>
+
+                <div>
+
+                    <small>ENERGY INVESTMENT</small>
+
+                    <strong>
+                        4 ATP + 2 GTP
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="status-item">
+
+                <span class="status-icon">
+                    📍
+                </span>
+
+                <div>
+
+                    <small>PRIMARY SITE</small>
+
+                    <strong>
+                        LIVER
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="status-item">
+
+                <span class="status-icon">
+                    ◎
+                </span>
+
+                <div>
+
+                    <small>OUTPUT</small>
+
+                    <strong>
+                        GLUCOSE
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================= -->
+        <!-- FACTORY -->
+        <!-- ========================================= -->
+
+        <section class="factory">
+
+
+            <!-- ===================================== -->
+            <!-- LEFT: INPUT DEPARTMENT -->
+            <!-- ===================================== -->
+
+            <aside class="input-department">
+
+                <div class="department-header">
+
+                    <span>
+                        DEPARTMENT 01
+                    </span>
+
+                    <h2>
+                        ENTRY
+                    </h2>
+
+                    <p>
+                        Carbon sources
+                    </p>
+
+                </div>
+
+
+                <div class="input-list">
+
+
+                    <!-- LACTATE -->
+
+                    <button
+                        class="input-card"
+                        data-substrate="lactate"
+                    >
+
+                        <div class="input-symbol">
+                            L
+                        </div>
+
+                        <div class="input-info">
+
+                            <strong>
+                                Lactate
+                            </strong>
+
+                            <small>
+                                → Pyruvate
+                            </small>
+
+                        </div>
+
+                        <span class="input-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+
+
+                    <!-- ALANINE -->
+
+                    <button
+                        class="input-card"
+                        data-substrate="alanine"
+                    >
+
+                        <div class="input-symbol">
+                            A
+                        </div>
+
+                        <div class="input-info">
+
+                            <strong>
+                                Alanine
+                            </strong>
+
+                            <small>
+                                → Pyruvate
+                            </small>
+
+                        </div>
+
+                        <span class="input-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+
+
+                    <!-- GLYCEROL -->
+
+                    <button
+                        class="input-card"
+                        data-substrate="glycerol"
+                    >
+
+                        <div class="input-symbol">
+                            G
+                        </div>
+
+                        <div class="input-info">
+
+                            <strong>
+                                Glycerol
+                            </strong>
+
+                            <small>
+                                → DHAP
+                            </small>
+
+                        </div>
+
+                        <span class="input-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                <div class="input-note">
+
+                    <span class="note-symbol">
+                        i
+                    </span>
+
+                    <p>
+                        Gluconeogenesis uses
+                        non-carbohydrate precursors
+                        to make glucose.
+                    </p>
+
+                </div>
+
+            </aside>
+
+
+
+            <!-- ===================================== -->
+            <!-- CENTER: PRODUCTION LINE -->
+            <!-- ===================================== -->
+
+            <section class="production-line">
+
+
+                <!-- LINE HEADER -->
+
+                <div class="line-header">
+
+                    <div>
+
+                        <span>
+                            PRODUCTION LINE
+                        </span>
+
+                        <h2>
+                            GLUCOSE SYNTHESIS
+                        </h2>
+
+                    </div>
+
+
+                    <div
+                        id="productionCounter"
+                        class="counter"
+                    >
+                        00%
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================================= -->
+                <!-- INPUT CONVERGENCE -->
+                <!-- ================================= -->
+
+                <div class="input-convergence">
+
+                    <div class="convergence-line"></div>
+
+                    <div
+                        id="incomingMolecule"
+                        class="moving-molecule"
+                    >
+                        ●
+                    </div>
+
+                    <div
+                        id="pyruvateStation"
+                        class="station"
+                    >
+
+                        <span class="station-code">
+                            P01
+                        </span>
+
+                        <strong>
+                            PYRUVATE
+                        </strong>
+
+                        <small>
+                            3-CARBON INPUT
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================================= -->
+                <!-- GATE 01 -->
+                <!-- ================================= -->
+
+                <div class="gate-wrapper">
+
+                    <button
+                        class="gate"
+                        data-gate="pyruvate-carboxylase"
+                    >
+
+                        <span class="gate-number">
+                            01
+                        </span>
+
+                        <div class="gate-center">
+
+                            <span>
+                                ENZYME GATE
+                            </span>
+
+                            <strong>
+                                PYRUVATE CARBOXYLASE
+                            </strong>
+
+                            <small>
+                                PYRUVATE → OXALOACETATE
+                            </small>
+
+                        </div>
+
+                        <span class="gate-status">
+                            +
+                        </span>
+
+                    </button>
+
+
+                    <div
+                        id="gateInfo-pyruvate-carboxylase"
+                        class="gate-info"
+                    >
+
+                        <div class="reaction">
+                            PYRUVATE
+                            <span>→</span>
+                            OXALOACETATE
+                        </div>
+
+                        <p>
+                            Adds CO₂ to pyruvate.
+                            This mitochondrial reaction
+                            requires ATP and biotin.
+                        </p>
+
+                        <div class="mini-tags">
+
+                            <span>
+                                ATP
+                            </span>
+
+                            <span>
+                                CO₂
+                            </span>
+
+                            <span>
+                                BIOTIN
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CONNECTOR -->
+
+                <div class="vertical-connector">
+                    ↓
+                </div>
+
+
+
+                <!-- OAA -->
+
+                <div class="intermediate-node">
+
+                    <span>
+                        4C
+                    </span>
+
+                    <strong>
+                        OXALOACETATE
+                    </strong>
+
+                </div>
+
+
+
+                <!-- CONNECTOR -->
+
+                <div class="vertical-connector">
+                    ↓
+                </div>
+
+
+
+                <!-- ================================= -->
+                <!-- GATE 02 -->
+                <!-- ================================= -->
+
+                <div class="gate-wrapper">
+
+                    <button
+                        class="gate"
+                        data-gate="pepck"
+                    >
+
+                        <span class="gate-number">
+                            02
+                        </span>
+
+                        <div class="gate-center">
+
+                            <span>
+                                ENZYME GATE
+                            </span>
+
+                            <strong>
+                                PEP CARBOXYKINASE
+                            </strong>
+
+                            <small>
+                                OAA → PEP
+                            </small>
+
+                        </div>
+
+                        <span class="gate-status">
+                            +
+                        </span>
+
+                    </button>
+
+
+                    <div
+                        id="gateInfo-pepck"
+                        class="gate-info"
+                    >
+
+                        <div class="reaction">
+                            OAA
+                            <span>→</span>
+                            PEP
+                        </div>
+
+                        <p>
+                            Converts oxaloacetate
+                            into phosphoenolpyruvate.
+                            GTP provides the required energy.
+                        </p>
+
+                        <div class="mini-tags">
+
+                            <span>
+                                GTP
+                            </span>
+
+                            <span>
+                                CO₂ RELEASED
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PEP -->
+
+                <div class="vertical-connector">
+                    ↓
+                </div>
+
+                <div class="intermediate-node red-node">
+
+                    <span>
+                        3C
+                    </span>
+
+                    <strong>
+                        PEP
+                    </strong>
+
+                    <small>
+                        PHOSPHOENOLPYRUVATE
+                    </small>
+
+                </div>
+
+
+
+                <!-- ================================= -->
+                <!-- REVERSE GLYCOLYSIS -->
+                <!-- ================================= -->
+
+                <div class="reverse-glycolysis">
+
+                    <div class="reverse-header">
+
+                        <div>
+
+                            <span>
+                                PROCESS 03
+                            </span>
+
+                            <strong>
+                                REVERSE GLYCOLYSIS
+                            </strong>
+
+                        </div>
+
+                        <small>
+                            REVERSIBLE STEPS
+                        </small>
+
+                    </div>
+
+
+                    <div class="reverse-track">
+
+                        <div class="track-line"></div>
+
+
+                        <div class="track-step">
+                            2-PG
+                        </div>
+
+                        <div class="track-arrow">
+                            →
+                        </div>
+
+                        <div class="track-step">
+                            3-PG
+                        </div>
+
+                        <div class="track-arrow">
+                            →
+                        </div>
+
+                        <div class="track-step">
+                            1,3-BPG
+                        </div>
+
+                        <div class="track-arrow">
+                            →
+                        </div>
+
+                        <div class="track-step">
+                            GAP
+                        </div>
+
+                        <div class="track-arrow">
+                            →
+                        </div>
+
+                        <div class="track-step">
+                            DHAP
+                        </div>
+
+                    </div>
+
+                    <div class="reverse-result">
+
+                        <span>
+                            ↓
+                        </span>
+
+                        <strong>
+                            FRUCTOSE-1,6-BISPHOSPHATE
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================================= -->
+                <!-- GATE 03 -->
+                <!-- ================================= -->
+
+                <div class="gate-wrapper">
+
+                    <button
+                        class="gate"
+                        data-gate="fbpase"
+                    >
+
+                        <span class="gate-number">
+                            03
+                        </span>
+
+                        <div class="gate-center">
+
+                            <span>
+                                ENZYME GATE
+                            </span>
+
+                            <strong>
+                                FRUCTOSE-1,6-BISPHOSPHATASE
+                            </strong>
+
+                            <small>
+                                F-1,6-BP → F-6-P
+                            </small>
+
+                        </div>
+
+                        <span class="gate-status">
+                            +
+                        </span>
+
+                    </button>
+
+
+                    <div
+                        id="gateInfo-fbpase"
+                        class="gate-info"
+                    >
+
+                        <div class="reaction">
+                            F-1,6-BP
+                            <span>→</span>
+                            F-6-P
+                        </div>
+
+                        <p>
+                            Removes a phosphate group
+                            and bypasses the irreversible
+                            PFK-1 reaction of glycolysis.
+                        </p>
+
+                        <div class="mini-tags">
+
+                            <span>
+                                Pi RELEASED
+                            </span>
+
+                            <span>
+                                REGULATORY GATE
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- F6P -->
+
+                <div class="vertical-connector">
+                    ↓
+                </div>
+
+                <div class="intermediate-node">
+
+                    <strong>
+                        FRUCTOSE-6-PHOSPHATE
+                    </strong>
+
+                </div>
+
+
+
+                <!-- G6P -->
+
+                <div class="vertical-connector">
+                    ↓
+                </div>
+
+                <div class="intermediate-node">
+
+                    <strong>
+                        GLUCOSE-6-PHOSPHATE
+                    </strong>
+
+                </div>
+
+
+
+                <!-- ================================= -->
+                <!-- GATE 04 -->
+                <!-- ================================= -->
+
+                <div class="gate-wrapper">
+
+                    <button
+                        class="gate final-gate"
+                        data-gate="g6pase"
+                    >
+
+                        <span class="gate-number">
+                            04
+                        </span>
+
+                        <div class="gate-center">
+
+                            <span>
+                                FINAL GATE
+                            </span>
+
+                            <strong>
+                                GLUCOSE-6-PHOSPHATASE
+                            </strong>
+
+                            <small>
+                                G-6-P → GLUCOSE
+                            </small>
+
+                        </div>
+
+                        <span class="gate-status">
+                            +
+                        </span>
+
+                    </button>
+
+
+                    <div
+                        id="gateInfo-g6pase"
+                        class="gate-info"
+                    >
+
+                        <div class="reaction">
+                            G-6-P
+                            <span>→</span>
+                            GLUCOSE
+                        </div>
+
+                        <p>
+                            Removes the final phosphate
+                            group, producing free glucose.
+                            This final step allows the
+                            liver to release glucose into blood.
+                        </p>
+
+                        <div class="mini-tags">
+
+                            <span>
+                                Pi RELEASED
+                            </span>
+
+                            <span>
+                                ER
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================================= -->
+                <!-- FINAL GLUCOSE -->
+                <!-- ================================= -->
+
+                <div class="vertical-connector final-connector">
+                    ↓
+                </div>
+
+
+                <div
+                    id="glucoseOutput"
+                    class="glucose-output"
+                >
+
+                    <div class="glucose-symbol">
+                        G
+                    </div>
+
+                    <div>
+
+                        <span>
+                            PRODUCTION COMPLETE
+                        </span>
+
+                        <strong>
+                            GLUCOSE
+                        </strong>
+
+                        <small>
+                            READY FOR RELEASE
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ===================================== -->
+            <!-- RIGHT: RELEASE DEPARTMENT -->
+            <!-- ===================================== -->
+
+            <aside class="release-department">
+
+                <div class="department-header">
+
+                    <span>
+                        DEPARTMENT 04
+                    </span>
+
+                    <h2>
+                        RELEASE
+                    </h2>
+
+                    <p>
+                        Final product
+                    </p>
+
+                </div>
+
+
+                <div class="release-box">
+
+                    <div class="release-icon">
+                        G
+                    </div>
+
+                    <span>
+                        OUTPUT
+                    </span>
+
+                    <strong>
+                        GLUCOSE
+                    </strong>
+
+                    <small>
+                        Liver → Blood
+                    </small>
+
+                </div>
+
+
+                <div class="energy-meter">
+
+                    <div class="meter-header">
+
+                        <span>
+                            ENERGY INVESTMENT
+                        </span>
+
+                        <strong>
+                            HIGH
+                        </strong>
+
+                    </div>
+
+
+                    <div class="meter">
+
+                        <div
+                            id="energyFill"
+                            class="meter-fill"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="energy-values">
+
+                        <span>
+                            4 ATP
+                        </span>
+
+                        <span>
+                            2 GTP
+                        </span>
+
+                        <span>
+                            2 NADH
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="release-note">
+
+                    <strong>
+                        WHY IT MATTERS
+                    </strong>
+
+                    <p>
+                        During fasting, prolonged exercise,
+                        or carbohydrate shortage, the liver
+                        helps maintain blood glucose by
+                        producing glucose.
+                    </p>
+
+                </div>
+
+            </aside>
+
+
+        </section>
+
+
+
+        <!-- ========================================= -->
+        <!-- PRODUCTION MESSAGE -->
+        <!-- ========================================= -->
+
+        <section
+            id="productionMessage"
+            class="production-message"
+        >
+
+            <div class="message-icon">
+                ✓
+            </div>
+
+            <div>
+
+                <span>
+                    SYSTEM MESSAGE
+                </span>
+
+                <strong id="messageTitle">
+                    Factory ready.
+                </strong>
+
+                <p id="messageText">
+                    Select an input or open an enzyme gate
+                    to explore gluconeogenesis.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================= -->
+        <!-- QUICK FACTS -->
+        <!-- ========================================= -->
+
+        <section class="quick-facts">
+
+            <div class="facts-header">
+
+                <span>
+                    FACTORY LOG
+                </span>
+
+                <h2>
+                    What you should remember
+                </h2>
+
+            </div>
+
+
+            <div class="fact-grid">
+
+
+                <article class="fact-card">
+
+                    <span>
+                        01
+                    </span>
+
+                    <h3>
+                        Not simply reverse glycolysis
+                    </h3>
+
+                    <p>
+                        Three irreversible glycolytic reactions
+                        must be bypassed using four distinctive
+                        enzymes.
+                    </p>
+
+                </article>
+
+
+                <article class="fact-card">
+
+                    <span>
+                        02
+                    </span>
+
+                    <h3>
+                        Energy is invested
+                    </h3>
+
+                    <p>
+                        Making one glucose from two pyruvate
+                        requires 4 ATP equivalents, 2 GTP,
+                        and NADH.
+                    </p>
+
+                </article>
+
+
+                <article class="fact-card">
+
+                    <span>
+                        03
+                    </span>
+
+                    <h3>
+                        The liver is central
+                    </h3>
+
+                    <p>
+                        The liver is the primary site where
+                        glucose is synthesized and released
+                        into the blood.
+                    </p>
+
+                </article>
+
+
+                <article class="fact-card">
+
+                    <span>
+                        04
+                    </span>
+
+                    <h3>
+                        Fasting activates it
+                    </h3>
+
+                    <p>
+                        When carbohydrate availability is low,
+                        hormonal signals favor glucose production.
+                    </p>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+
+    <footer>
+
+        GLUCOSE FACTORY
+        <span>•</span>
+        GLUCONEOGENESIS
+        <span>•</span>
+        12 - CRAMER | GROUP 5
+
+    </footer>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
